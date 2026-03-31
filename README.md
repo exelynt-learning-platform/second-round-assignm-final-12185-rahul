@@ -1,4 +1,4 @@
-# E-Commerce Backend
+# 🛒 E-Commerce Backend
 
 A production-ready e-commerce REST API built with Spring Boot 4.x.
 
@@ -10,14 +10,14 @@ A production-ready e-commerce REST API built with Spring Boot 4.x.
 - Maven
 
 ## Features
-- User Registration & Login with JWT
-- Role-based access (USER, ADMIN)
-- Product CRUD (Admin only for write)
+- User Registration and Login with JWT
+- Role-based access control (USER, ADMIN)
+- Product CRUD (Admin only for write operations)
 - Cart Management with stock validation
-- Order Management
+- Order Management with status tracking
 - PayPal Payment Integration
 - Global Exception Handling
-- Unit Tests (16 tests)
+- 16 Unit Tests passing
 
 ## API Endpoints
 
@@ -27,16 +27,32 @@ A production-ready e-commerce REST API built with Spring Boot 4.x.
 | POST | /api/auth/login | Public |
 | GET | /api/products | Public |
 | POST | /api/products | ADMIN |
+| PUT | /api/products/{id} | ADMIN |
+| DELETE | /api/products/{id} | ADMIN |
 | GET | /api/cart | USER |
+| POST | /api/cart/items | USER |
 | POST | /api/orders | USER |
+| GET | /api/orders | USER |
 | POST | /api/payments/create | USER |
 
-## Setup
+## Setup Instructions
 
 1. Clone the repository
-2. Create PostgreSQL database: `ecommerce_db`
-3. Update `application.properties` with your credentials
-4. Run: `mvnw spring-boot:run`
+   git clone https://github.com/your-username/ecommerce-backend.git
+
+2. Create PostgreSQL database
+   CREATE DATABASE ecommerce_db;
+
+3. Copy application properties template
+   cp src/main/resources/application.properties.example src/main/resources/application.properties
+
+4. Fill in your credentials in application.properties
+
+5. Run the application
+   mvnw spring-boot:run
 
 ## Running Tests
 mvnw test
+
+## Database
+PostgreSQL 16 running on port 5432
